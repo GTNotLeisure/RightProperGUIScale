@@ -8,12 +8,14 @@ import net.minecraft.client.settings.GameSettings;
 
 import com.github.basdxz.rightproperguiscale.command.GUIScaleCommand;
 import com.github.basdxz.rightproperguiscale.config.RightProperGUIScaleConfig;
+import com.github.basdxz.rightproperguiscale.scale.GuiScaleRange;
 import com.github.basdxz.rightproperguiscale.util.Util;
 
 public class GUIScale {
 
     private static final DecimalFormat FLOAT_FORMAT = new DecimalFormat();
     private static boolean initialized;
+    private static GuiScaleRange formatRange;
     private static float value = (float) RightProperGUIScaleConfig.GUI_SCALE_DEFAULT;
     private static float preview = value;
     private static int vanillaValue = vanillaGuiScaleSetting(value);
@@ -37,8 +39,9 @@ public class GUIScale {
 
     public static void configure() {
         RightProperGUIScaleConfig.validate();
-        set(value);
-        resize();
+        preview = RightProperGUIScaleConfig.range()
+            .clamp(value);
+        apply();
     }
 
     public static String sliderLabel() {
@@ -51,10 +54,13 @@ public class GUIScale {
     }
 
     public static String format(float scale) {
-        int digits = RightProperGUIScaleConfig.range()
-            .fractionDigits();
-        FLOAT_FORMAT.setMinimumFractionDigits(digits);
-        FLOAT_FORMAT.setMaximumFractionDigits(digits);
+        var range = RightProperGUIScaleConfig.range();
+        if (formatRange != range) {
+            int digits = range.fractionDigits();
+            FLOAT_FORMAT.setMinimumFractionDigits(digits);
+            FLOAT_FORMAT.setMaximumFractionDigits(digits);
+            formatRange = range;
+        }
         return FLOAT_FORMAT.format(scale);
     }
 
@@ -88,7 +94,10 @@ public class GUIScale {
     }
 
     public static void update() {
-        if (value == preview) return;
+        if (value != preview) apply();
+    }
+
+    private static void apply() {
         value = preview;
         vanillaValue = vanillaGuiScaleSetting(value);
         var settings = Minecraft.getMinecraft().gameSettings;

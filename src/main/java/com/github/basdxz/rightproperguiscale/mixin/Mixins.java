@@ -21,7 +21,9 @@ public enum Mixins implements IMixins {
         .addClientMixins("client.minecraft.MinecraftLoadingScreenSizeMixin")
         .addExcludedMod(TargetedMod.BETTER_LOADING_SCREEN)),
     OPTIFINE(new MixinBuilder().setPhase(Phase.EARLY)
-        .addClientMixins("client.optifine.TooltipProviderOptionsGUIScaleLangMixin")
+        .addClientMixins(
+            "client.optifine.GuiScreenGUIScaleUpdateMixin",
+            "client.optifine.TooltipProviderOptionsGUIScaleLangMixin")
         .addRequiredMod(TargetedMod.OPTIFINE)),
     ANGELICA(new MixinBuilder().setPhase(Phase.LATE)
         .addClientMixins("client.angelica.SodiumGameOptionPagesMixin")

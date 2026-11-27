@@ -45,7 +45,9 @@ public class RightProperGUIScaleConfig {
     @Config.RangeInt(min = 60, max = 8640)
     public static int MIN_SCALED_HEIGHT = 240;
 
+    @Config.Ignore
     private static GuiScaleRange range = new GuiScaleRange(1F, 10F, 0.1F);
+    @Config.Ignore
     private static boolean registered;
 
     private RightProperGUIScaleConfig() {}
