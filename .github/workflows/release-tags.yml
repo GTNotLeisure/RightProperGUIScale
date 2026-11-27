@@ -1,28 +1,53 @@
+
 name: Release tagged build
 
 on:
   push:
-    tags: ['*']
+    tags: [ '*' ]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing release tag to regenerate'
+        required: true
+        type: string
+      previous_tag:
+        description: 'Previous tag (blank selects the nearest published ancestor)'
+        required: false
+        type: string
+      dry_run:
+        description: 'Generate a preview without updating the release'
+        default: true
+        type: boolean
 
 permissions:
   contents: write
+  pull-requests: read
 
 jobs:
-  release:
-    runs-on: ubuntu-latest
+  release-tags:
+    if: github.event_name == 'push' && github.ref_name != 'dev-build'
+    uses: GTNewHorizons/GTNH-Actions-Workflows/.github/workflows/release-tags.yml@master
+    secrets: inherit
+
+  release-notes:
+    needs: release-tags
+    if: >-
+      always() && !cancelled() &&
+      (needs.release-tags.result == 'success' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-24.04
+    concurrency:
+      group: release-notes-${{ inputs.tag || github.ref_name }}
+      cancel-in-progress: false
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout complete release history
+        uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: actions/setup-java@v4
+          persist-credentials: false
+
+      - name: Enhance release description
+        uses: GTNotLeisure/GTNLLib/.github/actions/release-notes@master
         with:
-          distribution: temurin
-          java-version: '25'
-      - uses: gradle/actions/setup-gradle@v4
-      - run: chmod +x gradlew
-      - run: ./gradlew assemble spotlessCheck -x test
-      - uses: softprops/action-gh-release@v2
-        with:
-          files: |
-            build/libs/*.jar
-            !build/libs/*-predowngrade.jar
+          tag: ${{ inputs.tag || github.ref_name }}
+          previous-tag: ${{ inputs.previous_tag }}
+          dry-run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
