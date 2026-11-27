@@ -1,20 +1,30 @@
 package com.github.basdxz.rightproperguiscale.config;
 
-import com.falsepattern.lib.config.SimpleGuiFactory;
-import cpw.mods.fml.client.IModGuiFactory;
+import java.util.Collections;
+import java.util.Set;
+
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiScreen;
 
-/**
- * The {@link IModGuiFactory} implementation, delegating most of the logic to FalsePatternLib.
- */
-public class RightProperGUIScaleGuiFactory implements SimpleGuiFactory {
-    /**
-     * Provides the GUI config class.
-     *
-     * @return gui config class
-     */
+import cpw.mods.fml.client.IModGuiFactory;
+
+public class RightProperGUIScaleGuiFactory implements IModGuiFactory {
+
+    @Override
+    public void initialize(Minecraft client) {}
+
     @Override
     public Class<? extends GuiScreen> mainConfigGuiClass() {
         return RightProperGUIScaleGuiConfig.class;
+    }
+
+    @Override
+    public Set<RuntimeOptionCategoryElement> runtimeGuiCategories() {
+        return Collections.emptySet();
+    }
+
+    @Override
+    public RuntimeOptionGuiHandler getHandlerFor(RuntimeOptionCategoryElement element) {
+        return null;
     }
 }

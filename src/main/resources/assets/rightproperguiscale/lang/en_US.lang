@@ -12,3 +12,12 @@ options.rightProperGuiScale.tooltip.8=SmoothFont mod highly recommended!
 commands.guiscale.usage=/guiscale <guiScale>
 commands.guiscale.success=§6Gui Scale: §f%s
 commands.guiscale.number_invalid='%s' is not a valid float.
+
+# Fractional scale settings
+options.rightproperguiscale.tooltip=Adjust the GUI scale in fractional steps. The actual scale is limited by the display size.
+config.rightproperguiscale.min=Minimum GUI scale
+config.rightproperguiscale.max=Maximum GUI scale
+config.rightproperguiscale.step=GUI scale step
+config.rightproperguiscale.default=Default GUI scale
+config.rightproperguiscale.min_scaled_width=Minimum GUI width
+config.rightproperguiscale.min_scaled_height=Minimum GUI height

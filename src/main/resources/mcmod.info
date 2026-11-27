@@ -1,21 +1,21 @@
 [
-    {
-        "modid": "${modId}",
-        "name": "${modName}",
-        "description": "A very well functioning GUI scale mod that doesn't suck.",
-        "version": "${modVersion}",
-        "mcversion": "${minecraftVersion}",
-        "url": "https://github.com/basdxz/RightProperGUIScale",
-        "updateUrl": "",
-        "authorList": [
-            "basdxz"
-        ],
-        "credits": "FalsePattern for FalsePatternLib and help debugging mixins. Houston for the artwork, testing and mod request.",
-        "logoFile": "logo.png",
-        "screenshots": [],
-        "dependencies": [
-            "required-after:spongemixins@[1.1.0,)",
-            "required-after:falsepatternlib@[0.10.14,)"
-        ]
-    }
+  {
+    "modid": "${modId}",
+    "name": "${modName}",
+    "description": "Fractional GUI scaling for Minecraft 1.7.10 and GTNH.",
+    "version": "${modVersion}",
+    "mcversion": "${minecraftVersion}",
+    "url": "https://github.com/basdxz/RightProperGUIScale",
+    "updateUrl": "",
+    "authorList": [
+      "basdxz"
+    ],
+    "credits": "FalsePattern for the original library and mixin support. Houston for artwork. huihiuhuai for the Chinese translation (upstream PR #9).",
+    "logoFile": "logo.png",
+    "screenshots": [],
+    "dependencies": [
+      "gtnhlib",
+      "unimixins"
+    ]
+  }
 ]
