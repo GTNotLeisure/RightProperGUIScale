@@ -9,6 +9,7 @@ public enum TargetedMod implements ITargetMod {
     SMOOTH_FONT("bre.smoothfont.asm.CorePlugin", "smoothfont"),
     BETTER_LOADING_SCREEN("alexiil.mods.load.coremod.LoadingScreenLoadPlugin", "betterloadingscreen"),
     ANGELICA("com.gtnewhorizons.angelica.loading.AngelicaTweaker", "angelica"),
+    GUIDE_NH(null, "guidenh"),
     BETTER_QUESTING(null, "betterquesting");
 
     private final TargetModBuilder builder;

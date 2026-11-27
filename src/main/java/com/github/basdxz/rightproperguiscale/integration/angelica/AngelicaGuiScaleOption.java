@@ -27,7 +27,7 @@ public class AngelicaGuiScaleOption {
                     1,
                     tick -> GUIScale.format(range.fromTick(tick)) + "x"))
             .setBinding(
-                (settings, tick) -> GUIScale.set(range.fromTick(tick)),
+                (settings, tick) -> GUIScale.set(range.fromTick(tick), false),
                 settings -> range.toTick(GUIScale.value()))
             .build();
     }

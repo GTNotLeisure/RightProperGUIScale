@@ -22,23 +22,35 @@ public record GuiScaleRange(float minimum, float maximum, float step) {
     }
 
     public int tickCount() {
-        return Math.max(1, (int) Math.ceil((maximum - minimum) / (double) step));
+        double intervals = (maximum - (double) minimum) / step;
+        double nearest = Math.rint(intervals);
+        double tolerance = 4D * (Math.ulp(minimum) + Math.ulp(maximum) + Math.abs(nearest) * Math.ulp(step)) / step;
+        return Math.max(1, (int) (Math.abs(intervals - nearest) <= tolerance ? nearest : Math.ceil(intervals)));
     }
 
     public float fromTick(int tick) {
-        return (float) Math.min(maximum, minimum + Math.clamp(tick, 0, tickCount()) * (double) step);
+        int count = tickCount();
+        if (tick >= count) return maximum;
+        return (float) Math.min(maximum, minimum + Math.max(0, tick) * (double) step);
     }
 
     public int toTick(float scale) {
-        return Math.clamp(Math.round((clamp(scale) - minimum) / step), 0, tickCount());
+        float clamped = clamp(scale);
+        int count = tickCount();
+        int tick = Math.clamp(Math.round((clamped - minimum) / step), 0, count - 1);
+        return maximum - clamped < Math.abs(fromTick(tick) - clamped) ? count : tick;
     }
 
     public int fractionDigits() {
-        return Math.max(0, Math.max(decimalPlaces(minimum), decimalPlaces(step)));
+        return Math.max(0, Math.max(decimalPlaces(maximum), Math.max(decimalPlaces(minimum), decimalPlaces(step))));
+    }
+
+    private static BigDecimal decimal(float value) {
+        return new BigDecimal(Float.toString(value));
     }
 
     private static int decimalPlaces(float value) {
-        return new BigDecimal(Float.toString(value)).stripTrailingZeros()
+        return decimal(value).stripTrailingZeros()
             .scale();
     }
 

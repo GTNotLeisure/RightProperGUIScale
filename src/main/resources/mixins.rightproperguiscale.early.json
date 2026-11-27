@@ -1,7 +1,7 @@
 {
   "required": true,
   "minVersion": "0.8.7",
-  "package": "com.github.basdxz.rightproperguiscale.mixin.mixins",
+  "package": "com.github.basdxz.rightproperguiscale.mixin.mixins.early",
   "refmap": "mixins.rightproperguiscale.refmap.json",
   "compatibilityLevel": "JAVA_8",
   "mixins": [],

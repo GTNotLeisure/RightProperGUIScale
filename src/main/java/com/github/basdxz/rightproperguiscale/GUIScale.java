@@ -3,13 +3,13 @@ package com.github.basdxz.rightproperguiscale;
 import java.text.DecimalFormat;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.ScaledResolution;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.client.settings.GameSettings;
 
 import com.github.basdxz.rightproperguiscale.command.GUIScaleCommand;
 import com.github.basdxz.rightproperguiscale.config.RightProperGUIScaleConfig;
 import com.github.basdxz.rightproperguiscale.scale.GuiScaleRange;
-import com.github.basdxz.rightproperguiscale.util.Util;
 
 public class GUIScale {
 
@@ -41,7 +41,7 @@ public class GUIScale {
         RightProperGUIScaleConfig.validate();
         preview = RightProperGUIScaleConfig.range()
             .clamp(value);
-        apply();
+        apply(true);
     }
 
     public static String sliderLabel() {
@@ -75,8 +75,12 @@ public class GUIScale {
     }
 
     public static void set(float scale) {
+        set(scale, true);
+    }
+
+    public static void set(float scale, boolean refreshScreen) {
         setTemp(scale);
-        update();
+        if (value != preview) apply(refreshScreen);
     }
 
     public static void load(float scale) {
@@ -94,21 +98,21 @@ public class GUIScale {
     }
 
     public static void update() {
-        if (value != preview) apply();
+        if (value != preview) apply(true);
     }
 
-    private static void apply() {
+    private static void apply(boolean refreshScreen) {
         value = preview;
         vanillaValue = vanillaGuiScaleSetting(value);
         var settings = Minecraft.getMinecraft().gameSettings;
         if (settings != null) settings.guiScale = vanillaValue;
-        resize();
+        if (refreshScreen) refreshScreen();
     }
 
-    private static void resize() {
+    public static void refreshScreen() {
         var client = Minecraft.getMinecraft();
         if (client.currentScreen != null) {
-            var resolution = Util.newScaledResolution();
+            var resolution = new ScaledResolution(client, client.displayWidth, client.displayHeight);
             client.currentScreen
                 .setWorldAndResolution(client, resolution.getScaledWidth(), resolution.getScaledHeight());
         }
